@@ -1,0 +1,19 @@
+# Environment & secrets
+.env
+backend/.env
+frontend/.env*.local
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local vector store & cloned repos
+backend/data/
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+*.tsbuildinfo

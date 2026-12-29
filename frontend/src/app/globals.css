@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    @apply bg-[#cfd2d4] text-zinc-900 antialiased dark:bg-[#09090b] dark:text-zinc-100;
+  }
+
+  /* Minimal custom scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-zinc-400/50 dark:bg-zinc-700/70;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-zinc-500/70 dark:bg-zinc-600;
+  }
+}
+
+/* Soft embossed card & pill surfaces (no full-screen backdrop-blur for 60fps scroll/typing) */
+.surface-panel {
+  @apply border border-white/60 bg-[#e2e4e6] shadow-[0_4px_18px_rgba(0,0,0,0.06)] dark:border-white/[0.07] dark:bg-[#141518] dark:shadow-[0_6px_24px_rgba(0,0,0,0.35)];
+}
+
+.surface-active-pill {
+  @apply border border-white/80 bg-gradient-to-b from-[#f3f4f5] to-[#d9dcde] shadow-[0_1px_6px_rgba(0,0,0,0.08)] dark:border-white/10 dark:from-[#26282e] dark:to-[#1d1f24] dark:shadow-[0_2px_10px_rgba(0,0,0,0.28)];
+}
+
+/* Isolate off-screen messages & heavy SVG diagrams during scrolling */
+.chat-message-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 180px;
+}
+
+.diagram-contain {
+  contain: layout style paint;
+}
+
+/* Minimal prose styling */
+.md-prose {
+  @apply text-[14.5px] leading-7 text-zinc-800 dark:text-zinc-200;
+}
+
+.md-prose > *:first-child {
+  margin-top: 0;
+}
+
+.md-prose > *:last-child {
+  margin-bottom: 0;
+}
+
+.md-prose p {
+  @apply my-3;
+}
+
+.md-prose h1,
+.md-prose h2,
+.md-prose h3,
+.md-prose h4 {
+  @apply mt-5 mb-2 font-semibold tracking-tight text-zinc-950 dark:text-zinc-50;
+}
+
+.md-prose h1 {
+  @apply text-lg;
+}
+
+.md-prose h2 {
+  @apply text-base;
+}
+
+.md-prose h3 {
+  @apply text-[14.5px];
+}
+
+.md-prose ul,
+.md-prose ol {
+  @apply my-2.5 space-y-1 pl-5;
+}
+
+.md-prose ul {
+  @apply list-disc;
+}
+
+.md-prose ol {
+  @apply list-decimal;
+}
+
+.md-prose li {
+  @apply pl-0.5;
+}
+
+.md-prose strong {
+  @apply font-semibold text-zinc-950 dark:text-zinc-50;
+}
+
+.md-prose hr {
+  @apply my-5 border-zinc-300/70 dark:border-zinc-800;
+}
+
+.md-prose blockquote {
+  @apply my-3 border-l-2 border-zinc-400/70 pl-3.5 text-zinc-600 dark:border-zinc-700 dark:text-zinc-400;
+}
+
+.md-prose pre {
+  @apply my-3 overflow-x-auto rounded-xl border border-zinc-300/70 bg-white/70 p-3.5 font-mono text-[12.5px] leading-relaxed text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-200;
+}
+
+.md-prose :not(pre) > code {
+  @apply rounded-md border border-zinc-300/70 bg-white/70 px-1.5 py-0.5 font-mono text-[12.5px] text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200;
+}
+
+.md-prose table {
+  @apply my-3 w-full border-collapse text-sm;
+}
+
+.md-prose th,
+.md-prose td {
+  @apply border border-zinc-300/70 px-3 py-1.5 text-left dark:border-zinc-800;
+}
+
+.md-prose th {
+  @apply bg-white/60 font-medium dark:bg-zinc-900;
+}
+
+@keyframes message-in {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-message-in { animation: message-in 220ms cubic-bezier(.2,.7,.2,1) both; }
+.animate-overlay-in { animation: overlay-in 160ms ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

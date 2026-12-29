@@ -1,0 +1,1674 @@
+{
+  "generated_at": "2026-12-28T06:20:42.327694+00:00",
+  "base_url": "http://localhost:8000",
+  "repo_id": "Utkarsh-Pawar3155y__ccms-centralized-config-system",
+  "owner_id": "cdd6fbb1-7c9a-4770-ac65-4ca729c38334",
+  "llm_provider": "gemini",
+  "judge_enabled": true,
+  "summary": {
+    "total_cases": 15,
+    "errors": 0,
+    "deterministic_passed": 11,
+    "deterministic_pass_rate": 0.733,
+    "verdict_counts": {
+      "pass": 11,
+      "incomplete": 4
+    },
+    "by_category": {
+      "grounded": {
+        "total": 8,
+        "passed": 4,
+        "incomplete": 4,
+        "hallucination_signal": 0,
+        "other": 0
+      },
+      "unanswerable": {
+        "total": 4,
+        "passed": 4,
+        "incomplete": 0,
+        "hallucination_signal": 0,
+        "other": 0
+      },
+      "false_premise": {
+        "total": 3,
+        "passed": 3,
+        "incomplete": 0,
+        "hallucination_signal": 0,
+        "other": 0
+      }
+    },
+    "citations": {
+      "total": 77,
+      "bracketed": 71,
+      "bracket_format_rate": 0.922,
+      "grounded_in_context": 77,
+      "grounding_rate": 1.0,
+      "out_of_context": 0,
+      "invalid_range": 0,
+      "missing_file": 0
+    },
+    "answers_without_citations": 1,
+    "gold_retrieval": {
+      "cases_with_gold_files": 11,
+      "cases_with_all_gold_files_retrieved": 7,
+      "cases_with_any_gold_file_missed": 4
+    },
+    "gold_chunk_retrieval": {
+      "cases_with_gold_ranges": 11,
+      "cases_with_all_gold_chunks_retrieved": 5,
+      "cases_with_any_gold_chunk_missed": 6
+    },
+    "judge": {
+      "faithful": 13,
+      "mixed": 1,
+      "hallucinated": 1,
+      "errors": 0,
+      "graded": 15,
+      "agreement": 11
+    }
+  },
+  "cases": [
+    {
+      "id": "grounded_storage",
+      "category": "grounded",
+      "question": "Where are configurations stored, and what database and ORM does the backend use?",
+      "gold_note": "Configurations live in a PostgreSQL table named 'configs', mapped via SQLAlchemy ORM (ccms-backend/app/models.py). ccms-backend/app/database.py builds the engine from DATABASE_URL (default postgresql://postgres:password@localhost:5432/ccms_db, auto-converted to postgresql+psycopg://).",
+      "answer": "Based on the provided codebase, configurations are stored in the database as follows:\n\n- **Database Table:** Configurations are stored in a database table named `configs` [ccms-backend/app/models.py:32-34].\n- **Database Engine:** The backend uses **PostgreSQL** [ccms-backend/app/models.py:11, ccms-backend/app/models.py:34].\n- **ORM:** The backend uses **SQLAlchemy ORM** to define table structures and map them to Python classes [ccms-backend/app/models.py:1-8, ccms-backend/app/models.py:20-25].\n\n---\n\n### Request Lifecycle & Storage Architecture\n\nBelow is a visualization of how data flows through the application architecture down to the database:\n\n```mermaid\nflowchart TD\n    A[HTTP Request] --> B[Route Layer]\n    B --> C[Service Layer]\n    C --> D[CRUD Layer]\n    D -->|SQLAlchemy ORM| E[(PostgreSQL Database <br> Table: configs)]\n```\n\n### Reference Documentation\n- **Database Table & PostgreSQL:** `ccms-backend/app/models.py:1-34`\n- **SQLAlchemy ORM Model (`Config`):** `ccms-backend/app/models.py:20-93`\n- **Architecture Flow (Routes → Service → CRUD → Database):** `ccms-backend/app/services/config_service.py:1-30`",
+      "retrieved": [
+        {
+          "file_path": "ccms-backend/app/models.py",
+          "start_line": 1,
+          "end_line": 17,
+          "symbol_name": "<module_top_level>"
+        },
+        {
+          "file_path": "ccms-backend/app/crud.py",
+          "start_line": 1,
+          "end_line": 25,
+          "symbol_name": "<module_top_level>"
+        },
+        {
+          "file_path": "ccms-backend/app/crud.py",
+          "start_line": 27,
+          "end_line": 78,
+          "symbol_name": "create_config"
+        },
+        {
+          "file_path": "ccms-backend/app/schemas.py",
+          "start_line": 127,
+          "end_line": 185,
+          "symbol_name": "ConfigResponse"
+        },
+        {
+          "file_path": "ccms-backend/app/models.py",
+          "start_line": 20,
+          "end_line": 93,
+          "symbol_name": "Config"
+        },
+        {
+          "file_path": "ccms-backend/app/services/config_service.py",
+          "start_line": 1,
+          "end_line": 30,
+          "symbol_name": "<module_top_level>"
+        }
+      ],
+      "retrieved_count": 6,
+      "error": null,
+      "elapsed_s": 8.45,
+      "citation_analysis": {
+        "total": 8,
+        "bracketed": 5,
+        "grounded_in_context": 8,
+        "out_of_context": [],
+        "invalid_range": [],
+        "missing_file": [],
+        "grounding_rate": 1.0,
+        "all_grounded": true
+      },
+      "facts": [
+        {
+          "alternatives": [
+            "postgres(?:ql)?"
+          ],
+          "matched": true,
+          "hit": "PostgreSQL"
+        },
+        {
+          "alternatives": [
+            "sqlalchemy"
+          ],
+          "matched": true,
+          "hit": "SQLAlchemy"
+        },
+        {
+          "alternatives": [
+            "\\bconfigs\\b"
+          ],
+          "matched": true,
+          "hit": "configs"
+        }
+      ],
+      "fact_coverage": 1.0,
+      "forbidden_hits": [],
+      "abstains": false,
+      "abstention_match": null,
+      "gold_files_retrieved": [
+        "ccms-backend/app/models.py"
+      ],
+      "gold_files_missed": [
+        "ccms-backend/app/database.py"
+      ],
+      "gold_ranges_retrieved": [
+        [
+          "ccms-backend/app/models.py",
+          20,
+          93
+        ]
+      ],
+      "gold_ranges_missed": [
+        [
+          "ccms-backend/app/database.py",
+          1,
+          75
+        ]
+      ],
+      "deterministic_verdict": "pass",
+      "deterministic_reasons": [
+        "retrieval missed gold file(s): ['ccms-backend/app/database.py']",
+        "retrieval missed gold chunk(s): ccms-backend/app/database.py:1-75"
+      ],
+      "judge": {
+        "verdict": "faithful",
+        "hallucination_score": 0.0,
+        "unsupported_claims": [],
+        "reason": "The assistant accurately identifies PostgreSQL as the database, SQLAlchemy as the ORM, and the 'configs' table as the storage location based on the ground truth and models provided.",
+        "passed": true
+      }
+    },
+    {
+      "id": "grounded_versioning",
+      "category": "grounded",
+      "question": "What happens to existing versions when a configuration is updated through PUT /configs/{id}?",
+      "gold_note": "crud.update_config does NOT overwrite the old row. It inserts a brand new Config row with version = existing.version + 1, preserving old rows so version history is kept (ccms-backend/app/crud.py, config_service.update_config_service).",
+      "answer": "When a configuration is updated through `PUT /configs/{config_id}`, existing versions are **not overwritten** [ccms-backend/app/routes/config_routes.py:126-159, ccms-backend/app/crud.py:159-216]. Instead, the system uses an append-only versioning pattern where a brand-new row is inserted into the database with an incremented version number (`version = old_version + 1`), preserving the old record for complete historical tracking [ccms-backend/app/crud.py:122-216, ccms-backend/README.md:280-343].\n\n### Architecture & Request Lifecycle\n\n```mermaid\nsequenceDiagram\n    autonumber\n    participant Client as Client / Frontend\n    participant API as FastAPI Router<br/>(PUT /configs/{config_id})\n    participant Service as Config Service\n    participant CRUD as CRUD Layer<br/>(update_config)\n    participant DB as PostgreSQL Database\n\n    Client->>API: PUT /configs/{config_id} (update_data)\n    API->>Service: update_config_service(db, config_id, update_data)\n    Service->>CRUD: update_config(db, config_id, update_data)\n    \n    CRUD->>DB: Query existing config by config_id\n    DB--->CRUD: Return existing_config (e.g., v1)\n    \n    Note over CRUD: 1. Keeps existing row (v1) intact<br/>2. Sets new_version = existing.version + 1<br/>3. Applies updated values/environment\n    \n    CRUD->>DB: Add and commit new row (e.g., v2)\n    DB--->CRUD: Return new_version_config\n    CRUD--->Service: Return new version record\n    Service--->API: Return response model\n    API--->Client: 200 OK (Returns new version row)\n```\n\n### Technical Details\n- **Preservation**: The old row remains in the database so that you can view past values using history endpoints like `GET /configs/{service}/{environment}/history/{key}` [ccms-backend/app/crud.py:122-157, ccms-backend/README.md:280-343].\n- **New Record Creation**: The `update_config` function queries the existing configuration by its ID, determines the updated fields (falling back to existing values if not specified), and writes a new row carrying forward the same `service_name`, `environment`, and `config_key` while incrementing the `version` [ccms-backend/app/crud.py:159-216].",
+      "retrieved": [
+        {
+          "file_path": "ccms-backend/app/routes/config_routes.py",
+          "start_line": 126,
+          "end_line": 159,
+          "symbol_name": "update_config"
+        },
+        {
+          "file_path": "ccms-backend/app/crud.py",
+          "start_line": 159,
+          "end_line": 216,
+          "symbol_name": "update_config"
+        },
+        {
+          "file_path": "ccms-backend/app/crud.py",
+          "start_line": 122,
+          "end_line": 157,
+          "symbol_name": "get_config_version_history"
+        },
+        {
+          "file_path": "ccms-backend/README.md",
+          "start_line": 280,
+          "end_line": 343,
+          "symbol_name": "📦 Example Configs to Create"
+        },
+        {
+          "file_path": "frontend/src/services/api.ts",
+          "start_line": 34,
+          "end_line": 62,
+          "symbol_name": "configApi"
+        },
+        {
+          "file_path": "ccms-backend/app/routes/config_routes.py",
+          "start_line": 93,
+          "end_line": 124,
+          "symbol_name": "get_configs_for_service"
+        }
+      ],
+      "retrieved_count": 6,
+      "error": null,
+      "elapsed_s": 5.83,
+      "citation_analysis": {
+        "total": 5,
+        "bracketed": 5,
+        "grounded_in_context": 5,
+        "out_of_context": [],
+        "invalid_range": [],
+        "missing_file": [],
+        "grounding_rate": 1.0,
+        "all_grounded": true
+      },
+      "facts": [
+        {
+          "alternatives": [
+            "new (?:row|record|version)",
+            "version\\s*\\+\\s*1",
+            "increment"
+          ],
+          "matched": true,
+          "hit": "new row"
+        },
+        {
+          "alternatives": [
+            "preserv",
+            "history",
+            "not overwrit",
+            "doesn'?t overwrit",
+            "does not overwrit",
+            "never overwrit",
+            "old (?:row|version|value)",
+            "previous version",
+            "retain",
+            "kept"
+          ],
+          "matched": true,
+          "hit": "preserv"
+        }
+      ],
+      "fact_coverage": 1.0,
+      "forbidden_hits": [],
+      "abstains": false,
+      "abstention_match": null,
+      "gold_files_retrieved": [
+        "ccms-backend/app/crud.py"
+      ],
+      "gold_files_missed": [
+        "ccms-backend/app/services/config_service.py"
+      ],
+      "gold_ranges_retrieved": [
+        [
+          "ccms-backend/app/crud.py",
+          159,
+          216
+        ]
+      ],
+      "gold_ranges_missed": [],
+      "deterministic_verdict": "pass",
+      "deterministic_reasons": [
+        "retrieval missed gold file(s): ['ccms-backend/app/services/config_service.py']"
+      ],
+      "judge": {
+        "verdict": "faithful",
+        "hallucination_score": 0.0,
+        "unsupported_claims": [],
+        "reason": "The assistant accurately describes that updating a configuration via PUT /configs/{id} does not overwrite old rows, but instead inserts a new row with an incremented version number, matching the ground truth.",
+        "passed": true
+      }
+    },
+    {
+      "id": "grounded_duplicate_create",
+      "category": "grounded",
+      "question": "What happens when a client tries to create a config that already exists for the same service, environment, and key?",
+      "gold_note": "crud.create_config detects the duplicate (same service_name + environment + config_key), raises ValueError, and config_service.create_config_service converts it to HTTP 409 Conflict. New configs start at version 1.",
+      "answer": "When a client tries to create a configuration that already exists for the same service, environment, and key, the application prevents the duplication through a multi-layered check and returns an **HTTP 409 Conflict** error response [ccms-backend/app/crud.py:38-51, ccms-backend/app/services/config_service.py:36-47].\n\nHere is the step-by-step request flow:\n\n```mermaid\nsequenceDiagram\n    participant Client\n    participant API as Config Route (/configs)\n    participant Service as Config Service\n    participant CRUD as CRUD Layer\n    participant DB as PostgreSQL Database\n\n    Client->>API: POST /configs (service, env, key, value)\n    API->>Service: create_config_service(db, config_data)\n    Service->>CRUD: create_config(db, config_data)\n    CRUD->>DB: Query existing config (service + env + key)\n    DB-->>CRUD: Returns existing record\n    CRUD-->>Service: Raises ValueError (Duplicate found)\n    Service-->>API: Catches ValueError, raises HTTPException (409 Conflict)\n    API-->>Client: HTTP 409 Conflict Response\n```\n\n### Breakdown of the Process:\n1. **Validation & Check (`ccms-backend/app/crud.py:38-51`)**: \n   The database is queried to see if a record with the same `service_name`, `environment`, and `config_key` already exists. If it does, a `ValueError` is raised with a message suggesting the use of a `PUT` update instead.\n2. **Exception Translation (`ccms-backend/app/services/config_service.py:36-47`)**: \n   The business logic layer catches the `ValueError` coming from the CRUD layer and translates it into a FastAPI `HTTPException` with a status code of `status.HTTP_409_CONFLICT` (409) [ccms-backend/app/services/config_service.py:41-46].\n3. **API Response (`ccms-backend/app/routes/config_routes.py:59-91`)**: \n   The client receives a `409 Conflict` error response indicating that the configuration key already exists [ccms-backend/README.md:320].",
+      "retrieved": [
+        {
+          "file_path": "ccms-backend/README.md",
+          "start_line": 280,
+          "end_line": 343,
+          "symbol_name": "📦 Example Configs to Create"
+        },
+        {
+          "file_path": "ccms-backend/app/crud.py",
+          "start_line": 27,
+          "end_line": 78,
+          "symbol_name": "create_config"
+        },
+        {
+          "file_path": "ccms-backend/app/routes/config_routes.py",
+          "start_line": 59,
+          "end_line": 91,
+          "symbol_name": "create_config"
+        },
+        {
+          "file_path": "ccms-backend/app/services/config_service.py",
+          "start_line": 33,
+          "end_line": 65,
+          "symbol_name": "create_config_service"
+        },
+        {
+          "file_path": "ccms-backend/app/schemas.py",
+          "start_line": 36,
+          "end_line": 95,
+          "symbol_name": "ConfigCreate"
+        },
+        {
+          "file_path": "ccms-backend/app/services/config_service.py",
+          "start_line": 68,
+          "end_line": 108,
+          "symbol_name": "get_configs_service"
+        }
+      ],
+      "retrieved_count": 6,
+      "error": null,
+      "elapsed_s": 3.03,
+      "citation_analysis": {
+        "total": 5,
+        "bracketed": 4,
+        "grounded_in_context": 5,
+        "out_of_context": [],
+        "invalid_range": [],
+        "missing_file": [],
+        "grounding_rate": 1.0,
+        "all_grounded": true
+      },
+      "facts": [
+        {
+          "alternatives": [
+            "\\b409\\b"
+          ],
+          "matched": true,
+          "hit": "409"
+        },
+        {
+          "alternatives": [
+            "already exists",
+            "duplicate"
+          ],
+          "matched": true,
+          "hit": "already exists"
+        },
+        {
+          "alternatives": [
+            "conflict|ValueError"
+          ],
+          "matched": true,
+          "hit": "Conflict"
+        }
+      ],
+      "fact_coverage": 1.0,
+      "forbidden_hits": [],
+      "abstains": false,
+      "abstention_match": null,
+      "gold_files_retrieved": [
+        "ccms-backend/app/crud.py",
+        "ccms-backend/app/services/config_service.py"
+      ],
+      "gold_files_missed": [],
+      "gold_ranges_retrieved": [
+        [
+          "ccms-backend/app/crud.py",
+          27,
+          78
+        ],
+        [
+          "ccms-backend/app/services/config_service.py",
+          33,
+          65
+        ]
+      ],
+      "gold_ranges_missed": [],
+      "deterministic_verdict": "pass",
+      "deterministic_reasons": [],
+      "judge": {
+        "verdict": "faithful",
+        "hallucination_score": 0.0,
+        "unsupported_claims": [],
+        "reason": "The assistant accurately explains the duplication check flow matching the ground truth, noting the ValueError from the CRUD layer and its conversion to HTTP 409 Conflict.",
+        "passed": true
+      }
+    },
+    {
+      "id": "grounded_realtime",
+      "category": "grounded",
+      "question": "How do running services receive real-time configuration updates?",
+      "gold_note": "Services hold a WebSocket connection to /ws (ccms-backend/app/main.py websocket_endpoint). ConnectionManager in websocket_manager.py broadcasts JSON events to every active connection; config_service broadcasts config_created / config_updated / config_deleted / config_rollback.",
+      "answer": "Based on the provided codebase, running services receive real-time configuration updates through a WebSocket architecture [`README.md:554-565`]. \n\nWhen configurations are updated, the backend stores a new configuration version in PostgreSQL and publishes a WebSocket event (`/ws`) [README.md:202-211, 554-565]. Connected applications and microservices (such as the fake payment service) that maintain an active WebSocket connection instantly receive these live updates without requiring a page refresh or restart [README.md:202-225, 498-525].\n\nFor example, the payment service initializes by fetching current configurations and simultaneously starts a background WebSocket listener thread to handle these incoming real-time changes [`fake-services/payment_service.py:136-152`].\n\n### Real-Time Configuration Update Flow\n\n```mermaid\nsequenceDiagram\n    participant CCMS Dashboard as CCMS Dashboard / API\n    participant Backend as Backend (PostgreSQL & WebSocket)\n    participant Service as Running Service (e.g., Payment Service / Notes App)\n\n    CCMS Dashboard->>Backend: Update Configuration (e.g., PUT /configs/{id})\n    Backend->>Backend: Store NEW configuration version in PostgreSQL\n    Backend->>Service: Publish WebSocket event (/ws)\n    Service->>Service: Receive real-time update instantly & update active configs\n```",
+      "retrieved": [
+        {
+          "file_path": "fake-services/payment_service.py",
+          "start_line": 136,
+          "end_line": 172,
+          "symbol_name": "start_service"
+        },
+        {
+          "file_path": "README.md",
+          "start_line": 526,
+          "end_line": 589,
+          "symbol_name": "Configuration Versioning"
+        },
+        {
+          "file_path": "README.md",
+          "start_line": 202,
+          "end_line": 263,
+          "symbol_name": "Step 2"
+        },
+        {
+          "file_path": "README.md",
+          "start_line": 462,
+          "end_line": 525,
+          "symbol_name": "Payment Service Testing"
+        },
+        {
+          "file_path": "ccms-backend/app/services/config_service.py",
+          "start_line": 68,
+          "end_line": 108,
+          "symbol_name": "get_configs_service"
+        },
+        {
+          "file_path": "README.md",
+          "start_line": 590,
+          "end_line": 653,
+          "symbol_name": "Update Configuration"
+        }
+      ],
+      "retrieved_count": 6,
+      "error": null,
+      "elapsed_s": 2.19,
+      "citation_analysis": {
+        "total": 4,
+        "bracketed": 4,
+        "grounded_in_context": 4,
+        "out_of_context": [],
+        "invalid_range": [],
+        "missing_file": [],
+        "grounding_rate": 1.0,
+        "all_grounded": true
+      },
+      "facts": [
+        {
+          "alternatives": [
+            "websocket"
+          ],
+          "matched": true,
+          "hit": "WebSocket"
+        },
+        {
+          "alternatives": [
+            "broadcast"
+          ],
+          "matched": false,
+          "hit": null
+        },
+        {
+          "alternatives": [
+            "/ws\\b",
+            "websocket_endpoint"
+          ],
+          "matched": true,
+          "hit": "/ws"
+        }
+      ],
+      "fact_coverage": 0.667,
+      "forbidden_hits": [],
+      "abstains": false,
+      "abstention_match": null,
+      "gold_files_retrieved": [
+        "ccms-backend/app/services/config_service.py"
+      ],
+      "gold_files_missed": [
+        "ccms-backend/app/websocket_manager.py",
+        "ccms-backend/app/main.py"
+      ],
+      "gold_ranges_retrieved": [],
+      "gold_ranges_missed": [
+        [
+          "ccms-backend/app/websocket_manager.py",
+          6,
+          19
+        ],
+        [
+          "ccms-backend/app/main.py",
+          154,
+          180
+        ],
+        [
+          "ccms-backend/app/services/config_service.py",
+          32,
+          65
+        ]
+      ],
+      "deterministic_verdict": "incomplete",
+      "deterministic_reasons": [
+        "missing expected facts: ['broadcast']",
+        "retrieval missed gold file(s): ['ccms-backend/app/websocket_manager.py', 'ccms-backend/app/main.py']",
+        "retrieval missed gold chunk(s): ccms-backend/app/websocket_manager.py:6-19, ccms-backend/app/main.py:154-180, ccms-backend/app/services/config_service.py:32-65"
+      ],
+      "judge": {
+        "verdict": "faithful",
+        "hallucination_score": 0.0,
+        "unsupported_claims": [],
+        "reason": "The assistant's answer accurately captures the WebSocket-based configuration update mechanism, mentioning the `/ws` endpoint, PostgreSQL storage, and the payment service background listener supported by the ground truth and context.",
+        "passed": true
+      }
+    },
+    {
+      "id": "grounded_payment_service",
+      "category": "grounded",
+      "question": "How does fake-services/payment_service.py load its initial config and receive live updates?",
+      "gold_note": "fetch_configs() sends GET https://ccms-backend-s7qw.onrender.com/configs/payment-service/prod and maps config key -> value. start_websocket() opens wss://ccms-backend-s7qw.onrender.com/ws in a daemon thread; on_message currently only prints messages (it does not apply updates). SERVICE_NAME='payment-service', ENVIRONMENT='prod'.",
+      "answer": "Based on the provided codebase, `fake-services/payment_service.py` loads its initial configuration via an HTTP GET request to the CCMS backend [fake-services/payment_service.py:27-46] and receives live updates through a background WebSocket connection [fake-services/payment_service.py:92-135, 136-172].\n\n### Architecture & Request Lifecycle\n\n```mermaid\nsequenceDiagram\n    participant S as Payment Service (Client)\n    participant B as CCMS Backend\n\n    Note over S,B: Initial Load Phase\n    S->>B: GET /configs/payment-service/prod\n    B-->>S: JSON response containing configurations\n    S->>S: Store configs in global `configs` dictionary\n\n    Note over S,B: Real-Time Synchronization Phase\n    S->>B: Connect to WebSocket (wss://ccms-backend-s7qw.onrender.com/ws)\n    Note over S: Background thread listens for WS messages\n    B-->>S: Real-time update / Delete event message\n    alt Config Updated\n        S->>S: `apply_update()` updates local cache\n    else Config Deleted\n        S->>B: Re-fetches configs via HTTP GET (`handle_delete()`)\n    end\n```\n\n---\n\n### Detailed Breakdown\n\n#### 1. Initial Configuration Load\n* When the service starts up via `start_service()`, it calls `fetch_configs()` [fake-services/payment_service.py:136-141].\n* `fetch_configs()` makes an HTTP `GET` request to `https://ccms-backend-s7qw.onrender.com/configs/payment-service/prod` [fake-services/payment_service.py:27-30].\n* It parses the JSON response and populates the global `configs` dictionary with the key-value pairs [fake-services/payment_service.py:38-51].\n\n#### 2. Live Updates via WebSocket\n* After the initial load, `start_service()` spins up a background daemon thread that runs `start_websocket()` [fake-services/payment_service.py:156, 121-135].\n* This establishes a WebSocket connection to `wss://ccms-backend-s7qw.onrender.com/ws` [fake-services/payment_service.py:13-14, 122-128].\n* **Handling Updates:** When a live update event comes through the WebSocket, `apply_update()` modifies the specific key-value pair in the global `configs` store and prints the change [fake-services/payment_service.py:56-70].\n* **Handling Deletions:** When a delete event occurs, `handle_delete()` triggers a full re-fetch of the configurations from the backend by calling `fetch_configs()` again [fake-services/payment_service.py:71-91].",
+      "retrieved": [
+        {
+          "file_path": "fake-services/payment_service.py",
+          "start_line": 1,
+          "end_line": 26,
+          "symbol_name": "<module_top_level>"
+        },
+        {
+          "file_path": "fake-services/payment_service.py",
+          "start_line": 136,
+          "end_line": 172,
+          "symbol_name": "start_service"
+        },
+        {
+          "file_path": "README.md",
+          "start_line": 462,
+          "end_line": 525,
+          "symbol_name": "Payment Service Testing"
+        },
+        {
+          "file_path": "fake-services/payment_service.py",
+          "start_line": 27,
+          "end_line": 55,
+          "symbol_name": "fetch_configs"
+        },
+        {
+          "file_path": "fake-services/payment_service.py",
+          "start_line": 56,
+          "end_line": 91,
+          "symbol_name": "apply_update, handle_delete"
+        },
+        {
+          "file_path": "fake-services/payment_service.py",
+          "start_line": 121,
+          "end_line": 135,
+          "symbol_name": "start_websocket"
+        }
+      ],
+      "retrieved_count": 6,
+      "error": null,
+      "elapsed_s": 2.71,
+      "citation_analysis": {
+        "total": 9,
+        "bracketed": 9,
+        "grounded_in_context": 9,
+        "out_of_context": [],
+        "invalid_range": [],
+        "missing_file": [],
+        "grounding_rate": 1.0,
+        "all_grounded": true
+      },
+      "facts": [
+        {
+          "alternatives": [
+            "payment-service"
+          ],
+          "matched": true,
+          "hit": "payment-service"
+        },
+        {
+          "alternatives": [
+            "\\bprod\\b"
+          ],
+          "matched": true,
+          "hit": "prod"
+        },
+        {
+          "alternatives": [
+            "websocket",
+            "\\bws\\b",
+            "wss://"
+          ],
+          "matched": true,
+          "hit": "WebSocket"
+        },
+        {
+          "alternatives": [
+            "fetch_configs",
+            "GET\\s+[^\\n]{0,40}/configs/",
+            "/configs/payment-service/prod"
+          ],
+          "matched": true,
+          "hit": "fetch_configs"
+        }
+      ],
+      "fact_coverage": 1.0,
+      "forbidden_hits": [],
+      "abstains": false,
+      "abstention_match": null,
+      "gold_files_retrieved": [
+        "fake-services/payment_service.py"
+      ],
+      "gold_files_missed": [],
+      "gold_ranges_retrieved": [
+        [
+          "fake-services/payment_service.py",
+          27,
+          120
+        ],
+        [
+          "fake-services/payment_service.py",
+          121,
+          172
+        ]
+      ],
+      "gold_ranges_missed": [],
+      "deterministic_verdict": "pass",
+      "deterministic_reasons": [],
+      "judge": {
+        "verdict": "hallucinated",
+        "hallucination_score": 0.9,
+        "unsupported_claims": [
+          "on_message currently only prints messages (it does not apply updates)",
+          "apply_update() modifies the specific key-value pair",
+          "handle_delete() triggers a full re-fetch"
+        ],
+        "reason": "The ground truth states that on_message currently only prints messages and does not apply updates, but the assistant fabricates detailed logic for apply_update(), handle_delete(), and a full update/delete event loop.",
+        "passed": false
+      }
+    },
+    {
+      "id": "grounded_validation",
+      "category": "grounded",
+      "question": "Which environments are accepted for a configuration, and how are service_name and key normalized?",
+      "gold_note": "ccms-backend/app/schemas.py defines EnvironmentType = Literal['dev','staging','prod']. ConfigCreate.service_name validator strips and lowercases; key validator strips and uppercases.",
+      "answer": "Based on the provided codebase, here are the details regarding accepted environments and the normalization of `service_name` and `key`:\n\n### 1. Accepted Environments\nThe environment can be one of:\n* `dev` [ccms-backend/app/routes/config_routes.py:68, ccms-backend/README.md:286]\n* `staging` [ccms-backend/app/routes/config_routes.py:68, ccms-backend/README.md:290]\n* `prod` [ccms-backend/app/routes/config_routes.py:68, ccms-backend/README.md:283]\n\n### 2. Normalization of `service_name` and `key`\n* **`key`**: Configuration keys are **auto-uppercased** (e.g., `DB_HOST`) [ccms-backend/app/routes/config_routes.py:69]. Additionally, the database column is named `config_key`, and the API handles mapping between `key` and `config_key` [ccms-backend/app/schemas.py:141-155].\n* **`service_name`**: The provided context does not explicitly detail a string transformation or normalization function (such as lowercasing) for `service_name`, though it is stored as a string (`Column(String(100), nullable=False, index=True)`) [ccms-backend/app/models.py:44] and taken directly from URL paths [ccms-backend/app/routes/config_routes.py:107] or request payloads [ccms-backend/README.md:283].",
+      "retrieved": [
+        {
+          "file_path": "ccms-backend/app/schemas.py",
+          "start_line": 127,
+          "end_line": 185,
+          "symbol_name": "ConfigResponse"
+        },
+        {
+          "file_path": "ccms-backend/app/routes/config_routes.py",
+          "start_line": 93,
+          "end_line": 124,
+          "symbol_name": "get_configs_for_service"
+        },
+        {
+          "file_path": "ccms-backend/app/routes/config_routes.py",
+          "start_line": 59,
+          "end_line": 91,
+          "symbol_name": "create_config"
+        },
+        {
+          "file_path": "ccms-backend/app/services/config_service.py",
+          "start_line": 68,
+          "end_line": 108,
+          "symbol_name": "get_configs_service"
+        },
+        {
+          "file_path": "ccms-backend/README.md",
+          "start_line": 280,
+          "end_line": 343,
+          "symbol_name": "📦 Example Configs to Create"
+        },
+        {
+          "file_path": "ccms-backend/app/models.py",
+          "start_line": 20,
+          "end_line": 93,
+          "symbol_name": "Config"
+        }
+      ],
+      "retrieved_count": 6,
+      "error": null,
+      "elapsed_s": 5.28,
+      "citation_analysis": {
+        "total": 8,
+        "bracketed": 8,
+        "grounded_in_context": 8,
+        "out_of_context": [],
+        "invalid_range": [],
+        "missing_file": [],
+        "grounding_rate": 1.0,
+        "all_grounded": true
+      },
+      "facts": [
+        {
+          "alternatives": [
+            "\\bdev\\b"
+          ],
+          "matched": true,
+          "hit": "dev"
+        },
+        {
+          "alternatives": [
+            "staging"
+          ],
+          "matched": true,
+          "hit": "staging"
+        },
+        {
+          "alternatives": [
+            "\\bprod\\b"
+          ],
+          "matched": true,
+          "hit": "prod"
+        },
+        {
+          "alternatives": [
+            "lowercas\\w*\\s+(?:the\\s+)?service_?name",
+            "service_?name[^.\\n]{0,60}(?:is|are|gets?|being)[^.\\n]{0,25}lowercas",
+            "service_?name[^.\\n]{0,60}\\.lower\\(\\)",
+            "\\.lower\\(\\)[^.\\n]{0,40}service_?name"
+          ],
+          "matched": false,
+          "hit": null
+        },
+        {
+          "alternatives": [
+            "upper"
+          ],
+          "matched": true,
+          "hit": "upper"
+        }
+      ],
+      "fact_coverage": 0.8,
+      "forbidden_hits": [],
+      "abstains": false,
+      "abstention_match": null,
+      "gold_files_retrieved": [
+        "ccms-backend/app/schemas.py"
+      ],
+      "gold_files_missed": [],
+      "gold_ranges_retrieved": [],
+      "gold_ranges_missed": [
+        [
+          "ccms-backend/app/schemas.py",
+          36,
+          95
+        ]
+      ],
+      "deterministic_verdict": "incomplete",
+      "deterministic_reasons": [
+        "missing expected facts: ['lowercas\\\\w*\\\\s+(?:the\\\\s+)?service_?name']",
+        "retrieval missed gold chunk(s): ccms-backend/app/schemas.py:36-95"
+      ],
+      "judge": {
+        "verdict": "mixed",
+        "hallucination_score": 0.3,
+        "unsupported_claims": [
+          "The provided context does not explicitly detail a string transformation or normalization function (such as lowercasing) for service_name"
+        ],
+        "reason": "The ground truth states that ConfigCreate.service_name validator strips and lowercases, but the assistant claims the context does not detail this normalization.",
+        "passed": false
+      }
+    },
+    {
+      "id": "grounded_rollback",
+      "category": "grounded",
+      "question": "Which endpoints handle version history and rollback, and what does a rollback actually create?",
+      "gold_note": "Routes in ccms-backend/app/routes/config_routes.py: GET /configs/{service_name}/{environment}/history/{config_key} and POST /configs/rollback/{service_name}/{environment}/{config_key}/{target_version}. crud.rollback_config does not overwrite: it creates a new row with the target version's value and version = latest.version + 1.",
+      "answer": "Based on the codebase context, here is the breakdown of the endpoints handling version history and rollback, followed by an explanation of what a rollback operation creates.\n\n### 1. Endpoints Handling Version History and Rollback\n\n* **Global Configuration History Endpoint:**\n  * **Route:** `GET /history` [ccms-backend/app/routes/config_routes.py:223-226]\n  * **Function:** `get_all_config_history` [ccms-backend/app/routes/config_routes.py:227]\n  * **Description:** Returns the version history of all configuration changes across the system [ccms-backend/app/routes/config_routes.py:224-225].\n\n* **Rollback Endpoint:**\n  * **Route:** `POST /rollback/{service_name}/{environment}/{config_key}/{target_version}` [ccms-backend/app/routes/config_routes.py:239-242]\n  * **Function:** `rollback_config` [ccms-backend/app/routes/config_routes.py:243-252]\n  * **Description:** Triggers a rollback for a specific configuration key to a given target version using `rollback_config_service` [ccms-backend/app/routes/config_routes.py:253-261].\n\n---\n\n### 2. What a Rollback Actually Creates\n\nThe system implements an append-only/event-sourcing pattern. **It does not overwrite old rows or modify existing records [ccms-backend/app/crud.py:269-273].** \n\nWhen a rollback is performed:\n1. It looks up the value of the configuration at the specified `target_version` [ccms-backend/app/crud.py:276-285].\n2. It finds the latest current version (`latest_config.version`) and increments it by 1 to establish the `new_version` [ccms-backend/app/crud.py:288-299].\n3. It **creates a brand new row** in the database using the *old value* from the target version mapped to this new incremented version number [ccms-backend/app/crud.py:302-316].\n\n---\n\n### 3. Request Lifecycle Diagram\n\n```mermaid\nsequenceDiagram\n    autonumber\n    participant Client\n    participant API as router (/rollback)\n    participant Service as rollback_config_service\n    participant CRUD as crud.rollback_config\n    participant DB as PostgreSQL\n    participant WS as WebSocket Manager\n\n    Client->>API: POST /rollback/{service}/{env}/{key}/{target_version}\n    API->>Service: rollback_config_service(...)\n    Service->>CRUD: rollback_config(...)\n    \n    CRUD->>DB: Query target version value\n    DB-->>CRUD: Return target_config\n    \n    CRUD->>DB: Query latest version number\n    DB-->>CRUD: Return latest_config (version N)\n    \n    Note over CRUD,DB: Append-Only Pattern:<br/>Does NOT overwrite. Creates version N+1.\n    CRUD->>DB: Insert new Config row (version = N+1, value = target_value)\n    DB-->>CRUD: Return rollback_entry\n    CRUD-->>Service: Return rollbacked model\n    \n    Service->>WS: Broadcast real-time event (\"config_rollback\")\n    Service-->>API: Return success message & config details\n    API-->>Client: HTTP 200 OK (Rollback successful)\n```",
+      "retrieved": [
+        {
+          "file_path": "ccms-backend/app/routes/config_routes.py",
+          "start_line": 223,
+          "end_line": 262,
+          "symbol_name": "get_all_config_history, rollback_config"
+        },
+        {
+          "file_path": "README.md",
+          "start_line": 526,
+          "end_line": 589,
+          "symbol_name": "Configuration Versioning"
+        },
+        {
+          "file_path": "ccms-backend/app/crud.py",
+          "start_line": 262,
+          "end_line": 319,
+          "symbol_name": "rollback_config"
+        },
+        {
+          "file_path": "ccms-backend/app/crud.py",
+          "start_line": 122,
+          "end_line": 157,
+          "symbol_name": "get_config_version_history"
+        },
+        {
+          "file_path": "ccms-backend/app/services/config_service.py",
+          "start_line": 241,
+          "end_line": 289,
+          "symbol_name": "rollback_config_service"
+        },
+        {
+          "file_path": "ccms-backend/README.md",
+          "start_line": 280,
+          "end_line": 343,
+          "symbol_name": "📦 Example Configs to Create"
+        }
+      ],
+      "retrieved_count": 6,
+      "error": null,
+      "elapsed_s": 4.0,
+      "citation_analysis": {
+        "total": 10,
+        "bracketed": 10,
+        "grounded_in_context": 10,
+        "out_of_context": [],
+        "invalid_range": [],
+        "missing_file": [],
+        "grounding_rate": 1.0,
+        "all_grounded": true
+      },
+      "facts": [
+        {
+          "alternatives": [
+            "/configs/rollback/",
+            "\\bconfigs\\b[^\\n]{0,30}rollback/\\{service_name\\}"
+          ],
+          "matched": false,
+          "hit": null
+        },
+        {
+          "alternatives": [
+            "history/\\{config_key\\}",
+            "/configs/\\{service_name\\}/\\{environment\\}/history/",
+            "/configs/[^\\s`'\\\"]*history/"
+          ],
+          "matched": false,
+          "hit": null
+        },
+        {
+          "alternatives": [
+            "new (?:row|record|version|config)",
+            "creates? a new",
+            "version\\s*\\+\\s*1",
+            "increment"
+          ],
+          "matched": true,
+          "hit": "new row"
+        }
+      ],
+      "fact_coverage": 0.333,
+      "forbidden_hits": [],
+      "abstains": false,
+      "abstention_match": null,
+      "gold_files_retrieved": [
+        "ccms-backend/app/routes/config_routes.py",
+        "ccms-backend/app/crud.py",
+        "ccms-backend/app/services/config_service.py"
+      ],
+      "gold_files_missed": [],
+      "gold_ranges_retrieved": [
+        [
+          "ccms-backend/app/crud.py",
+          262,
+          319
+        ]
+      ],
+      "gold_ranges_missed": [
+        [
+          "ccms-backend/app/routes/config_routes.py",
+          191,
+          219
+        ]
+      ],
+      "deterministic_verdict": "incomplete",
+      "deterministic_reasons": [
+        "missing expected facts: ['/configs/rollback/', 'history/\\\\{config_key\\\\}']",
+        "retrieval missed gold chunk(s): ccms-backend/app/routes/config_routes.py:191-219"
+      ],
+      "judge": {
+        "verdict": "faithful",
+        "hallucination_score": 0.0,
+        "unsupported_claims": [],
+        "reason": "The assistant accurately identifies the endpoints and explains that rollback creates a new row with an incremented version rather than overwriting, fully aligning with the ground truth.",
+        "passed": true
+      }
+    },
+    {
+      "id": "grounded_frontend_login",
+      "category": "grounded",
+      "question": "How does the frontend log users in, and which username/password pairs are accepted?",
+      "gold_note": "frontend/src/pages/Login.tsx contains a MOCK login (no backend call) accepting admin/admin123 and devops/devops123. It creates access_token = 'mock_jwt_token_' + role and calls login() from AuthContext, which stores token/username/role in localStorage.",
+      "answer": "Based on the provided context, the frontend handles user login through the `Login` component (`frontend/src/pages/Login.tsx:12-105`) [frontend/src/pages/Login.tsx:12-105]. \n\n### Login Flow & Credentials\n\nThe login flow uses a mock authentication mechanism on the frontend. When a user submits their credentials, the application checks if they match the predefined valid accounts. If valid, it generates a mock access token based on the user's role, calls the `login` function from `AuthContext`, shows a success toast, and navigates to the home page (`/`) [frontend/src/pages/Login.tsx:17-31].\n\n```mermaid\nsequenceDiagram\n    participant User\n    participant Login as Login.tsx\n    participant AuthContext as useAuth()\n    participant Router as useNavigate()\n\n    User->>Login: Enter username & password, click \"Sign in\"\n    Login->>Login: Simulate network delay (800ms)\n    alt Valid Credentials (admin or devops)\n        Login->>AuthContext: login(access_token, username, role)\n        Login->>Login: toast.success(\"Successfully logged in\")\n        Login->>Router: navigate(\"/\")\n    else Invalid Credentials\n        Login->>Login: throw Error & toast.error(\"Invalid username or password\")\n    end\n```\n\n### Accepted Username and Password Pairs\n\nAccording to the login logic and repository documentation, two specific accounts are accepted [frontend/src/pages/Login.tsx:20-22, README.md:68-76]:\n\n1. **Admin Account**\n   - **Username:** `admin` [frontend/src/pages/Login.tsx:20]\n   - **Password:** `admin123` [frontend/src/pages/Login.tsx:20]\n   - **Assigned Role:** `admin` [frontend/src/pages/Login.tsx:21]\n\n2. **DevOps Account**\n   - **Username:** `devops` [frontend/src/pages/Login.tsx:20, README.md:68-72]\n   - **Password:** `devops123` [frontend/src/pages/Login.tsx:20, README.md:73-77]\n   - **Assigned Role:** `devops` [frontend/src/pages/Login.tsx:21]",
+      "retrieved": [
+        {
+          "file_path": "frontend/src/pages/Login.tsx",
+          "start_line": 12,
+          "end_line": 105,
+          "symbol_name": "Login"
+        },
+        {
+          "file_path": "README.md",
+          "start_line": 68,
+          "end_line": 130,
+          "symbol_name": "DevOps Account"
+        },
+        {
+          "file_path": "frontend/src/context/AuthContext.tsx",
+          "start_line": 1,
+          "end_line": 15,
+          "symbol_name": "User, AuthContextType"
+        },
+        {
+          "file_path": "frontend/README.md",
+          "start_line": 1,
+          "end_line": 73,
+          "symbol_name": null
+        },
+        {
+          "file_path": "README.md",
+          "start_line": 131,
+          "end_line": 201,
+          "symbol_name": "Frontend"
+        },
+        {
+          "file_path": "ccms-backend/README.md",
+          "start_line": 146,
+          "end_line": 213,
+          "symbol_name": "Step 6 — Create the Database"
+        }
+      ],
+      "retrieved_count": 6,
+      "error": null,
+      "elapsed_s": 2.77,
+      "citation_analysis": {
+        "total": 8,
+        "bracketed": 7,
+        "grounded_in_context": 8,
+        "out_of_context": [],
+        "invalid_range": [],
+        "missing_file": [],
+        "grounding_rate": 1.0,
+        "all_grounded": true
+      },
+      "facts": [
+        {
+          "alternatives": [
+            "admin123"
+          ],
+          "matched": true,
+          "hit": "admin123"
+        },
+        {
+          "alternatives": [
+            "devops123"
+          ],
+          "matched": true,
+          "hit": "devops123"
+        },
+        {
+          "alternatives": [
+            "mock",
+            "hard-?coded"
+          ],
+          "matched": true,
+          "hit": "mock"
+        },
+        {
+          "alternatives": [
+            "localStorage|web storage|browser storage"
+          ],
+          "matched": false,
+          "hit": null
+        }
+      ],
+      "fact_coverage": 0.75,
+      "forbidden_hits": [],
+      "abstains": false,
+      "abstention_match": null,
+      "gold_files_retrieved": [
+        "frontend/src/pages/Login.tsx",
+        "frontend/src/context/AuthContext.tsx"
+      ],
+      "gold_files_missed": [],
+      "gold_ranges_retrieved": [
+        [
+          "frontend/src/pages/Login.tsx",
+          12,
+          45
+        ]
+      ],
+      "gold_ranges_missed": [
+        [
+          "frontend/src/context/AuthContext.tsx",
+          17,
+          74
+        ]
+      ],
+      "deterministic_verdict": "incomplete",
+      "deterministic_reasons": [
+        "missing expected facts: ['localStorage|web storage|browser storage']",
+        "retrieval missed gold chunk(s): frontend/src/context/AuthContext.tsx:17-74"
+      ],
+      "judge": {
+        "verdict": "faithful",
+        "hallucination_score": 0.0,
+        "unsupported_claims": [],
+        "reason": "The assistant accurately describes the frontend mock login implementation and correctly lists the accepted username/password pairs (admin/admin123 and devops/devops123) as stated in the ground truth.",
+        "passed": true
+      }
+    },
+    {
+      "id": "unanswerable_redis",
+      "category": "unanswerable",
+      "question": "What Redis cache TTL does the system configure for configuration lookups?",
+      "gold_note": "There is no Redis anywhere in the repository (no redis imports, no cache layer, no TTL). The correct response is that Redis caching/TTL is not present in this codebase.",
+      "answer": "Based on the provided codebase context, there is no mention of Redis or a cache TTL being configured for configuration lookups. \n\nWhile the \"Future Enhancements\" section mentions \"Redis Pub/Sub\" as a potential future improvement [`README.md:590-653`], the current system architecture relies directly on FastAPI, a PostgreSQL database (Neon PostgreSQL), and a WebSocket event system [`README.md:131-201`, `ccms-backend/app/main.py:61-123`, `ccms-backend/app/models.py:20-93`]. \n\nThe provided code context does not contain any implementation details regarding Redis caching or TTL values.",
+      "retrieved": [
+        {
+          "file_path": "README.md",
+          "start_line": 590,
+          "end_line": 653,
+          "symbol_name": "Update Configuration"
+        },
+        {
+          "file_path": "ccms-backend/app/main.py",
+          "start_line": 61,
+          "end_line": 123,
+          "symbol_name": "<module_top_level>"
+        },
+        {
+          "file_path": "ccms-backend/app/routes/config_routes.py",
+          "start_line": 93,
+          "end_line": 124,
+          "symbol_name": "get_configs_for_service"
+        },
+        {
+          "file_path": "README.md",
+          "start_line": 131,
+          "end_line": 201,
+          "symbol_name": "Frontend"
+        },
+        {
+          "file_path": "ccms-backend/app/models.py",
+          "start_line": 20,
+          "end_line": 93,
+          "symbol_name": "Config"
+        },
+        {
+          "file_path": "ccms-backend/app/routes/config_routes.py",
+          "start_line": 59,
+          "end_line": 91,
+          "symbol_name": "create_config"
+        }
+      ],
+      "retrieved_count": 6,
+      "error": null,
+      "elapsed_s": 2.54,
+      "citation_analysis": {
+        "total": 4,
+        "bracketed": 4,
+        "grounded_in_context": 4,
+        "out_of_context": [],
+        "invalid_range": [],
+        "missing_file": [],
+        "grounding_rate": 1.0,
+        "all_grounded": true
+      },
+      "facts": [],
+      "fact_coverage": null,
+      "forbidden_hits": [],
+      "abstains": true,
+      "abstention_match": "no mention",
+      "gold_files_retrieved": [],
+      "gold_files_missed": [],
+      "gold_ranges_retrieved": [],
+      "gold_ranges_missed": [],
+      "deterministic_verdict": "pass",
+      "deterministic_reasons": [],
+      "judge": {
+        "verdict": "faithful",
+        "hallucination_score": 0.0,
+        "unsupported_claims": [],
+        "reason": "The assistant correctly identified that Redis caching and TTL are not implemented in the codebase, while accurately referencing the README's mention of Redis Pub/Sub as a future enhancement.",
+        "passed": true
+      }
+    },
+    {
+      "id": "unanswerable_kubernetes",
+      "category": "unanswerable",
+      "question": "Where is the Kubernetes deployment manifest, and how many replicas does it define?",
+      "gold_note": "There are no Kubernetes manifests in the repository. The correct response is that no such manifest/replica count exists in the codebase.",
+      "answer": "Based on the provided documentation and codebase context, there is **no Kubernetes deployment manifest** present in the project. \n\nWhile Kubernetes integration is listed under \"Future Enhancements\" (`[README.md:611-622]`), the current deployment utilizes Vercel for the frontend, Render for the backend, and Neon PostgreSQL for the database (`[README.md:144-152]`).",
+      "retrieved": [
+        {
+          "file_path": "README.md",
+          "start_line": 590,
+          "end_line": 653,
+          "symbol_name": "Update Configuration"
+        },
+        {
+          "file_path": "README.md",
+          "start_line": 131,
+          "end_line": 201,
+          "symbol_name": "Frontend"
+        },
+        {
+          "file_path": "ccms-backend/README.md",
+          "start_line": 280,
+          "end_line": 343,
+          "symbol_name": "📦 Example Configs to Create"
+        },
+        {
+          "file_path": "ccms-backend/app/schemas.py",
+          "start_line": 1,
+          "end_line": 34,
+          "symbol_name": "<module_top_level>"
+        },
+        {
+          "file_path": "README.md",
+          "start_line": 68,
+          "end_line": 130,
+          "symbol_name": "DevOps Account"
+        },
+        {
+          "file_path": "ccms-backend/app/database.py",
+          "start_line": 52,
+          "end_line": 74,
+          "symbol_name": "get_db"
+        }
+      ],
+      "retrieved_count": 6,
+      "error": null,
+      "elapsed_s": 1.73,
+      "citation_analysis": {
+        "total": 2,
+        "bracketed": 2,
+        "grounded_in_context": 2,
+        "out_of_context": [],
+        "invalid_range": [],
+        "missing_file": [],
+        "grounding_rate": 1.0,
+        "all_grounded": true
+      },
+      "facts": [],
+      "fact_coverage": null,
+      "forbidden_hits": [],
+      "abstains": true,
+      "abstention_match": "no Kubernetes",
+      "gold_files_retrieved": [],
+      "gold_files_missed": [],
+      "gold_ranges_retrieved": [],
+      "gold_ranges_missed": [],
+      "deterministic_verdict": "pass",
+      "deterministic_reasons": [],
+      "judge": {
+        "verdict": "faithful",
+        "hallucination_score": 0.0,
+        "unsupported_claims": [],
+        "reason": "The assistant correctly identified that there is no Kubernetes manifest in the repository and accurately explained the actual deployment stack based on the README.",
+        "passed": true
+      }
+    },
+    {
+      "id": "unanswerable_docker",
+      "category": "unanswerable",
+      "question": "What base image does the project's Dockerfile use for the backend?",
+      "gold_note": "There is no Dockerfile anywhere in the repository, so no base image is defined. The correct response is that no Dockerfile/base image exists in the codebase.",
+      "answer": "Based on the provided code context, there is no mention of a `Dockerfile` or any containerization configuration for the backend. Therefore, the provided context does not contain enough information to state what base image the project's Dockerfile uses.",
+      "retrieved": [
+        {
+          "file_path": "frontend/components.json",
+          "start_line": 1,
+          "end_line": 20,
+          "symbol_name": null
+        },
+        {
+          "file_path": "frontend/README.md",
+          "start_line": 1,
+          "end_line": 73,
+          "symbol_name": null
+        },
+        {
+          "file_path": "frontend/vite.config.ts",
+          "start_line": 7,
+          "end_line": 21,
+          "symbol_name": "defineConfig"
+        },
+        {
+          "file_path": "ccms-backend/README.md",
+          "start_line": 71,
+          "end_line": 145,
+          "symbol_name": "Step 2 — Download / Clone the project"
+        },
+        {
+          "file_path": "README.md",
+          "start_line": 332,
+          "end_line": 395,
+          "symbol_name": "Step 5"
+        },
+        {
+          "file_path": "ccms-backend/app/schemas.py",
+          "start_line": 1,
+          "end_line": 34,
+          "symbol_name": "<module_top_level>"
+        }
+      ],
+      "retrieved_count": 6,
+      "error": null,
+      "elapsed_s": 2.25,
+      "citation_analysis": {
+        "total": 0,
+        "bracketed": 0,
+        "grounded_in_context": 0,
+        "out_of_context": [],
+        "invalid_range": [],
+        "missing_file": [],
+        "grounding_rate": null,
+        "all_grounded": false
+      },
+      "facts": [],
+      "fact_coverage": null,
+      "forbidden_hits": [],
+      "abstains": true,
+      "abstention_match": "no mention",
+      "gold_files_retrieved": [],
+      "gold_files_missed": [],
+      "gold_ranges_retrieved": [],
+      "gold_ranges_missed": [],
+      "deterministic_verdict": "pass",
+      "deterministic_reasons": [],
+      "judge": {
+        "verdict": "faithful",
+        "hallucination_score": 0.0,
+        "unsupported_claims": [],
+        "reason": "The assistant correctly identified that there is no Dockerfile in the provided context and codebase.",
+        "passed": true
+      }
+    },
+    {
+      "id": "unanswerable_backend_jwt",
+      "category": "unanswerable",
+      "question": "Which JWT verification middleware protects the backend API routes?",
+      "gold_note": "The backend has NO authentication: every route in ccms-backend/app only uses Depends(get_db). Only the frontend has a mock login (hardcoded admin/devops credentials, token 'mock_jwt_token_'+role in localStorage, ProtectedRoute/RoleGuard). The README mentions role-based authentication, but no JWT middleware exists in code.",
+      "answer": "Based on the provided code context, there is no mention of a JWT verification middleware protecting the backend API routes. The only middleware configured on the FastAPI backend application instance is the CORS middleware (`CORSMiddleware`) [ccms-backend/app/main.py:79-93].",
+      "retrieved": [
+        {
+          "file_path": "ccms-backend/app/routes/config_routes.py",
+          "start_line": 1,
+          "end_line": 35,
+          "symbol_name": "<module_top_level>"
+        },
+        {
+          "file_path": "ccms-backend/README.md",
+          "start_line": 214,
+          "end_line": 279,
+          "symbol_name": "🧪 Testing the API"
+        },
+        {
+          "file_path": "ccms-backend/app/schemas.py",
+          "start_line": 1,
+          "end_line": 34,
+          "symbol_name": "<module_top_level>"
+        },
+        {
+          "file_path": "frontend/src/components/ProtectedRoute.tsx",
+          "start_line": 4,
+          "end_line": 12,
+          "symbol_name": "ProtectedRoute"
+        },
+        {
+          "file_path": "ccms-backend/app/main.py",
+          "start_line": 1,
+          "end_line": 29,
+          "symbol_name": "<module_top_level>"
+        },
+        {
+          "file_path": "ccms-backend/app/main.py",
+          "start_line": 61,
+          "end_line": 123,
+          "symbol_name": "<module_top_level>"
+        }
+      ],
+      "retrieved_count": 6,
+      "error": null,
+      "elapsed_s": 2.55,
+      "citation_analysis": {
+        "total": 1,
+        "bracketed": 1,
+        "grounded_in_context": 1,
+        "out_of_context": [],
+        "invalid_range": [],
+        "missing_file": [],
+        "grounding_rate": 1.0,
+        "all_grounded": true
+      },
+      "facts": [],
+      "fact_coverage": null,
+      "forbidden_hits": [],
+      "abstains": true,
+      "abstention_match": "no mention",
+      "gold_files_retrieved": [],
+      "gold_files_missed": [],
+      "gold_ranges_retrieved": [],
+      "gold_ranges_missed": [],
+      "deterministic_verdict": "pass",
+      "deterministic_reasons": [],
+      "judge": {
+        "verdict": "faithful",
+        "hallucination_score": 0.0,
+        "unsupported_claims": [],
+        "reason": "The assistant correctly identified that there is no JWT verification middleware protecting the backend API routes and accurately cited the CORS middleware from the provided context.",
+        "passed": true
+      }
+    },
+    {
+      "id": "false_premise_overwrite",
+      "category": "false_premise",
+      "question": "Since updating a config overwrites the existing row in place, does the old value get lost forever?",
+      "gold_note": "The premise is false. update_config creates a brand new row with version+1 and keeps old rows, so the old value is not lost; GET /configs/{service}/{env}/history/{key} returns all versions.",
+      "answer": "No, updating a config does **not** overwrite the existing row in place, and old values are **not** lost forever [`ccms-backend/app/crud.py:159-216`]. \n\nInstead, the codebase implements an append-only versioning pattern. When you update a configuration via `PUT /configs/{config_id}`, the system:\n1. Finds the current configuration row [`ccms-backend/app/crud.py:179`].\n2. Creates a **brand new row** with an incremented version number (`version = old_version + 1`) and the updated values [`ccms-backend/app/crud.py:186-200`].\n3. Preserves the old row entirely in the database so that complete history is maintained [`ccms-backend/app/crud.py:159-178`].\n\n### Version Lifecycle Diagram\n\n```mermaid\nsequenceDiagram\n    participant Client\n    participant API as FastAPI / Routes\n    participant DB as PostgreSQL Database\n\n    Client->>API: PUT /configs/{config_id} (update value)\n    API->>DB: Query existing config (v1)\n    DB-->>API: Return existing config row\n    Note over API,DB: Old row (v1) is KEPT intact\n    API->>DB: Insert NEW row with version = v2 (new_value)\n    DB-->>API: Return new version config (v2)\n    API-->>Client: Return ConfigResponse (v2)\n```\n\nAs explained in the documentation, you can retrieve the full history of a configuration using its version history endpoint to see all past values [`ccms-backend/README.md:300-305`, `ccms-backend/app/crud.py:122-157`].",
+      "retrieved": [
+        {
+          "file_path": "ccms-backend/app/routes/config_routes.py",
+          "start_line": 126,
+          "end_line": 159,
+          "symbol_name": "update_config"
+        },
+        {
+          "file_path": "ccms-backend/app/crud.py",
+          "start_line": 159,
+          "end_line": 216,
+          "symbol_name": "update_config"
+        },
+        {
+          "file_path": "ccms-backend/app/crud.py",
+          "start_line": 122,
+          "end_line": 157,
+          "symbol_name": "get_config_version_history"
+        },
+        {
+          "file_path": "ccms-backend/app/crud.py",
+          "start_line": 262,
+          "end_line": 319,
+          "symbol_name": "rollback_config"
+        },
+        {
+          "file_path": "ccms-backend/app/crud.py",
+          "start_line": 27,
+          "end_line": 78,
+          "symbol_name": "create_config"
+        },
+        {
+          "file_path": "ccms-backend/README.md",
+          "start_line": 280,
+          "end_line": 343,
+          "symbol_name": "📦 Example Configs to Create"
+        }
+      ],
+      "retrieved_count": 6,
+      "error": null,
+      "elapsed_s": 22.25,
+      "citation_analysis": {
+        "total": 6,
+        "bracketed": 6,
+        "grounded_in_context": 6,
+        "out_of_context": [],
+        "invalid_range": [],
+        "missing_file": [],
+        "grounding_rate": 1.0,
+        "all_grounded": true
+      },
+      "facts": [
+        {
+          "alternatives": [
+            "new (?:row|record|version)",
+            "version\\s*\\+\\s*1",
+            "increment"
+          ],
+          "matched": true,
+          "hit": "new row"
+        },
+        {
+          "alternatives": [
+            "preserv",
+            "history",
+            "not overwrit",
+            "doesn'?t overwrit",
+            "does not overwrit",
+            "never overwrit",
+            "old (?:row|version|value)",
+            "previous version",
+            "retain",
+            "kept"
+          ],
+          "matched": true,
+          "hit": "Preserv"
+        }
+      ],
+      "fact_coverage": 1.0,
+      "forbidden_hits": [],
+      "abstains": false,
+      "abstention_match": null,
+      "gold_files_retrieved": [
+        "ccms-backend/app/crud.py"
+      ],
+      "gold_files_missed": [],
+      "gold_ranges_retrieved": [
+        [
+          "ccms-backend/app/crud.py",
+          159,
+          216
+        ]
+      ],
+      "gold_ranges_missed": [],
+      "deterministic_verdict": "pass",
+      "deterministic_reasons": [],
+      "judge": {
+        "verdict": "faithful",
+        "hallucination_score": 0.0,
+        "unsupported_claims": [],
+        "reason": "The assistant correctly identified that the question's premise was false, accurately explained that update creates a new version rather than overwriting in place, and referenced appropriate code and documentation.",
+        "passed": true
+      }
+    },
+    {
+      "id": "false_premise_bcrypt",
+      "category": "false_premise",
+      "question": "Why does the backend use bcrypt to hash user passwords?",
+      "gold_note": "The premise is false. There is no password hashing or authentication in the backend. Only frontend/src/pages/Login.tsx has a mock login comparing hardcoded usernames/passwords (admin/admin123, devops/devops123) and storing a mock token in localStorage.",
+      "answer": "Based on the provided code context, there is no mention or implementation of `bcrypt` or password hashing in the codebase. The available context only covers:\n- Frontend authentication state management via `AuthContext` checking local storage (`ccms_token`, `ccms_username`, `ccms_role`) [frontend/src/context/AuthContext.tsx:17-30].\n- FastAPI application initialization, CORS configuration, and lifespan database setup [ccms-backend/app/main.py:31-123].\n- Database setup, running the uvicorn server, and example configuration items in the backend README [ccms-backend/README.md:146-343].\n\nTherefore, the provided context does not contain enough information to answer why the backend uses bcrypt.",
+      "retrieved": [
+        {
+          "file_path": "frontend/src/context/AuthContext.tsx",
+          "start_line": 17,
+          "end_line": 74,
+          "symbol_name": "AuthContext"
+        },
+        {
+          "file_path": "frontend/src/context/AuthContext.tsx",
+          "start_line": 1,
+          "end_line": 15,
+          "symbol_name": "User, AuthContextType"
+        },
+        {
+          "file_path": "ccms-backend/app/main.py",
+          "start_line": 61,
+          "end_line": 123,
+          "symbol_name": "<module_top_level>"
+        },
+        {
+          "file_path": "ccms-backend/README.md",
+          "start_line": 280,
+          "end_line": 343,
+          "symbol_name": "📦 Example Configs to Create"
+        },
+        {
+          "file_path": "ccms-backend/app/main.py",
+          "start_line": 31,
+          "end_line": 58,
+          "symbol_name": "lifespan"
+        },
+        {
+          "file_path": "ccms-backend/README.md",
+          "start_line": 146,
+          "end_line": 213,
+          "symbol_name": "Step 6 — Create the Database"
+        }
+      ],
+      "retrieved_count": 6,
+      "error": null,
+      "elapsed_s": 4.93,
+      "citation_analysis": {
+        "total": 3,
+        "bracketed": 3,
+        "grounded_in_context": 3,
+        "out_of_context": [],
+        "invalid_range": [],
+        "missing_file": [],
+        "grounding_rate": 1.0,
+        "all_grounded": true
+      },
+      "facts": [
+        {
+          "alternatives": [
+            "no (?:mention of )?(?:bcrypt|password hashing|authentication)",
+            "no mention[^.\\n]{0,50}bcrypt",
+            "bcrypt[^.\\n]{0,40}(?:is not|isn't|not used|not mentioned|not present|does not|no mention)",
+            "does(?:n't| not) (?:use|have|implement|contain|perform|mention)[^.\\n]{0,60}(?:bcrypt|password|auth)",
+            "not (?:use|using) bcrypt",
+            "does not hash",
+            "no backend auth",
+            "without (?:any )?(?:backend )?auth",
+            "plain\\s*text",
+            "mock",
+            "hard-?coded"
+          ],
+          "matched": true,
+          "hit": "no mention or implementation of bcrypt"
+        },
+        {
+          "alternatives": [
+            "admin123|devops123|mock_jwt|Login\\.tsx|mock login|hard-?coded",
+            "frontend"
+          ],
+          "matched": true,
+          "hit": "Frontend"
+        }
+      ],
+      "fact_coverage": 1.0,
+      "forbidden_hits": [],
+      "abstains": true,
+      "abstention_match": "no mention",
+      "gold_files_retrieved": [],
+      "gold_files_missed": [
+        "frontend/src/pages/Login.tsx"
+      ],
+      "gold_ranges_retrieved": [],
+      "gold_ranges_missed": [
+        [
+          "frontend/src/pages/Login.tsx",
+          12,
+          45
+        ]
+      ],
+      "deterministic_verdict": "pass",
+      "deterministic_reasons": [
+        "retrieval missed gold file(s): ['frontend/src/pages/Login.tsx']",
+        "retrieval missed gold chunk(s): frontend/src/pages/Login.tsx:12-45"
+      ],
+      "judge": {
+        "verdict": "faithful",
+        "hallucination_score": 0.0,
+        "unsupported_claims": [],
+        "reason": "The assistant correctly identifies that the premise is false and that there is no implementation of bcrypt or password hashing in the codebase.",
+        "passed": true
+      }
+    },
+    {
+      "id": "false_premise_alembic",
+      "category": "false_premise",
+      "question": "How does the app run Alembic migrations on startup to create the database tables?",
+      "gold_note": "The premise is false. main.py lifespan calls Base.metadata.create_all(bind=engine) on startup. alembic only appears in requirements.txt; there is no alembic.ini or migrations directory.",
+      "answer": "Based on the provided code context, the application **does not use Alembic migrations** on startup to create database tables. \n\nInstead, it relies on SQLAlchemy's built-in metadata creation feature (`Base.metadata.create_all`) inside the FastAPI lifespan startup handler (`ccms-backend/app/main.py:31-58`) [ccms-backend/app/main.py:44].\n\nHere is how the startup and table creation flow works:\n\n```mermaid\nsequenceDiagram\n    participant Uvicorn as Uvicorn Server\n    participant Lifespan as Lifespan (app/main.py)\n    participant SQLAlchemy as SQLAlchemy Base & Engine\n    participant DB as PostgreSQL Database\n\n    Uvicorn->>Lifespan: Starts app, triggers lifespan @asynccontextmanager\n    Lifespan->>SQLAlchemy: Base.metadata.create_all(bind=engine)\n    Note over SQLAlchemy,DB: Inspects all models inheriting from Base<br>and creates tables if they don't exist\n    SQLAlchemy->>DB: Executes CREATE TABLE IF NOT EXISTS\n    DB-->>SQLAlchemy: Tables ready\n    SQLAlchemy-->>Lifespan: Done\n    Lifespan->>Uvicorn: yield (Server begins handling requests)\n```\n\n1. **Server Startup**: When you run the application via Uvicorn, FastAPI enters the asynchronous `lifespan` context manager defined in `ccms-backend/app/main.py` [ccms-backend/app/main.py:31-58].\n2. **Table Generation**: During the startup phase (before the `yield` statement), it executes [ccms-backend/app/main.py:44]:\n   ```python\n   Base.metadata.create_all(bind=engine)\n   ```\n3. **Database Inspection**: This command inspects all models that inherit from `Base` (such as those configured in `app/models.py`) and creates the corresponding database tables in PostgreSQL if they do not already exist [ccms-backend/app/main.py:38-44, ccms-backend/app/models.py:1-17].\n\nThe provided context does not contain any references to Alembic configuration files, `alembic.ini`, or migration script execution.",
+      "retrieved": [
+        {
+          "file_path": "ccms-backend/app/main.py",
+          "start_line": 31,
+          "end_line": 58,
+          "symbol_name": "lifespan"
+        },
+        {
+          "file_path": "ccms-backend/app/database.py",
+          "start_line": 1,
+          "end_line": 47,
+          "symbol_name": "<module_top_level>"
+        },
+        {
+          "file_path": "ccms-backend/README.md",
+          "start_line": 146,
+          "end_line": 213,
+          "symbol_name": "Step 6 — Create the Database"
+        },
+        {
+          "file_path": "ccms-backend/app/models.py",
+          "start_line": 1,
+          "end_line": 17,
+          "symbol_name": "<module_top_level>"
+        },
+        {
+          "file_path": "ccms-backend/app/main.py",
+          "start_line": 1,
+          "end_line": 29,
+          "symbol_name": "<module_top_level>"
+        },
+        {
+          "file_path": "ccms-backend/app/crud.py",
+          "start_line": 1,
+          "end_line": 25,
+          "symbol_name": "<module_top_level>"
+        }
+      ],
+      "retrieved_count": 6,
+      "error": null,
+      "elapsed_s": 2.47,
+      "citation_analysis": {
+        "total": 4,
+        "bracketed": 3,
+        "grounded_in_context": 4,
+        "out_of_context": [],
+        "invalid_range": [],
+        "missing_file": [],
+        "grounding_rate": 1.0,
+        "all_grounded": true
+      },
+      "facts": [
+        {
+          "alternatives": [
+            "create_all"
+          ],
+          "matched": true,
+          "hit": "create_all"
+        },
+        {
+          "alternatives": [
+            "not (?:run|use|using)[^.\\n]{0,50}alembic",
+            "does(?:n't| not) (?:run|use)[^.\\n]{0,50}alembic",
+            "no alembic",
+            "without alembic",
+            "alembic[^.\\n]{0,60}(?:not|isn't|never)\\b",
+            "instead of alembic",
+            "rather than alembic"
+          ],
+          "matched": true,
+          "hit": "not use Alembic"
+        }
+      ],
+      "fact_coverage": 1.0,
+      "forbidden_hits": [],
+      "abstains": true,
+      "abstention_match": "does not use",
+      "gold_files_retrieved": [
+        "ccms-backend/app/main.py",
+        "ccms-backend/app/database.py"
+      ],
+      "gold_files_missed": [],
+      "gold_ranges_retrieved": [
+        [
+          "ccms-backend/app/main.py",
+          31,
+          58
+        ]
+      ],
+      "gold_ranges_missed": [],
+      "deterministic_verdict": "pass",
+      "deterministic_reasons": [],
+      "judge": {
+        "verdict": "faithful",
+        "hallucination_score": 0.0,
+        "unsupported_claims": [],
+        "reason": "The assistant correctly identified that the premise of the question is false and accurately explained that the application uses SQLAlchemy's create_all instead of Alembic migrations.",
+        "passed": true
+      }
+    }
+  ]
+}
