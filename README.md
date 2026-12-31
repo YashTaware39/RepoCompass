@@ -47,30 +47,6 @@ flowchart LR
 
 ---
 
-## Evaluation & Benchmarks
-
-Measured on a real indexed full-stack repository (`ccms-centralized-config-system`) using [eval_hallucination.py](backend/tests/eval_hallucination.py) — full output in [hallucination_report.md](backend/tests/eval_results/hallucination_report.md):
-
-| Metric | Result |
-| :--- | :--- |
-| **Citation Grounding** | **77 / 77 (100%)** in retrieved context (`0` fabricated/missing) |
-| **Unanswerable Question Abstention** | **4 / 4 (100%)** |
-| **False-Premise Detection** | **3 / 3 (100%)** |
-| **LLM-as-a-Judge Faithfulness** | **13 / 15** faithful (`1` mixed, `1` hallucinated) |
-| **Deterministic Pass Rate** | **11 / 15 (73%)** |
-| **Automated Unit & API Tests** | **10 passed** (`pytest -v`) |
-
-### Parallel Chunking Performance
-
-| Repository | Files | Chunks | Non-Empty Line Coverage | Chunk Time |
-| :--- | :---: | :---: | :---: | :---: |
-| `task-manager` | 29 | 55 | **100.0%** | **17.8 ms** |
-| `ecommerce-app` | 65 | 129 | **100.0%** | **67.4 ms** |
-| `ccms-centralized-config-system` | 119 | 285 | **100.0%** | **107.9 ms** |
-| `temp-rag-chatbot` | 66 | 342 | **100.0%** | **257.3 ms** |
-
----
-
 ## Tech Stack
 
 | Layer | Technologies |
