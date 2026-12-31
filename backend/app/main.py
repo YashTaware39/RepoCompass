@@ -28,7 +28,7 @@ from app.models.schemas import (
 from app.retrieval.qa_engine import answer_question, stream_question
 
 app = FastAPI(
-    title="Codebase Onboarding & Architecture Assistant",
+    title="RepoCompass",
     version="1.0.0",
 )
 

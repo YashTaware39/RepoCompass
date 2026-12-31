@@ -16,7 +16,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Codebase Onboarding & Architecture Assistant",
+  title: "RepoCompass",
   description: "AST-aware RAG assistant for exploring GitHub repositories",
 };
 

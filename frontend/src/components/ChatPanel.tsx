@@ -456,7 +456,7 @@ export default function ChatPanel({
                 <Sparkles className="h-5 w-5" />
               </div>
               <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-                {repoId ? repoId.replace("__", "/") : "Codebase Assistant"}
+                {repoId ? repoId.replace("__", "/") : "RepoCompass"}
               </h1>
               <p className="mt-1.5 max-w-md text-sm text-zinc-600 dark:text-zinc-400">
                 {repoId

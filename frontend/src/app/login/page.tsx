@@ -90,7 +90,7 @@ export default function LoginPage() {
             <GitBranch className="h-5 w-5" />
           </div>
           <h1 className="text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-            Codebase RAG
+            RepoCompass
           </h1>
           <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
             {mode === "signin"

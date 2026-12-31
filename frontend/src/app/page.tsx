@@ -387,7 +387,7 @@ export default function Home() {
                 </div>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                    {user?.name || "Codebase RAG"}
+                    {user?.name || "RepoCompass"}
                   </p>
                   <p className="truncate text-[11px] text-zinc-500 dark:text-zinc-400">
                     {user?.email || `${repos.length} indexed`}
